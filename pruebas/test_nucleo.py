@@ -1,8 +1,3 @@
-"""
-Pruebas del núcleo (sin interfaz). Ejecutar desde la carpeta del proyecto:
-
-    python -m unittest discover -s pruebas -t . -v
-"""
 import heapq
 import itertools
 import unittest

@@ -1,21 +1,4 @@
-"""
-Búsqueda de costo uniforme (UCS) adaptada a la misión del mensajero.
 
-Estado de búsqueda:  (nodo_actual, facultades_visitadas, etapa)
-
-    etapa 0 -> falta atender el primer destino
-    etapa 1 -> primer destino atendido; falta el segundo
-    etapa 2 -> ambos destinos atendidos; falta volver al origen
-
-Restricciones que controla (ver capítulo 1 del informe):
-  R3  Antes del primer destino debe pasarse por otra facultad (distinta del
-      destino). Se deduce del propio estado: en la etapa 0 basta con que
-      `facultades_visitadas` tenga algo más que el origen.
-  RF3 El primer destino cuenta como facultad intermedia para el segundo.
-  R4  Ninguna facultad puede visitarse dos veces (el origen solo reaparece al
-      final). Los nodos amarillos SÍ pueden repetirse (RF5).
-  R5  La misión termina de regreso en el origen (RF6: sin exigir otra facultad).
-"""
 import heapq
 from dataclasses import dataclass, field
 from itertools import count
@@ -74,7 +57,6 @@ def busqueda_costo_uniforme(grafo, origen, destino1, destino2, max_traza=30):
                 "cola": [(c, e[0]) for c, _, e in pendientes],
             })
 
-        # Objetivo: ambos destinos atendidos y de regreso en el origen.
         if actual == origen and etapa == 2 and costo > 0:
             return ResultadoBusqueda(reconstruir(estado), costo, destino1,
                                      destino2, expandidos, traza)
@@ -87,7 +69,7 @@ def busqueda_costo_uniforme(grafo, origen, destino1, destino2, max_traza=30):
                 if vecino == origen:
                     if etapa != 2:          # el origen solo se pisa al final
                         continue
-                elif vecino in visitadas:   # R4: no repetir facultades
+                elif vecino in visitadas:   # no repetir facultades
                     continue
                 elif vecino == destino1:
                     hay_intermedia = len(visitadas) > 1
@@ -114,10 +96,7 @@ def busqueda_costo_uniforme(grafo, origen, destino1, destino2, max_traza=30):
 
 
 def mejor_ruta(grafo, origen, destino1, destino2, optimizar_orden=False):
-    """
-    Ruta de menor costo. Con `optimizar_orden=True` también prueba atender
-    primero destino2 y se queda con el orden más barato (empate: orden pedido).
-    """
+
     candidatos = [busqueda_costo_uniforme(grafo, origen, destino1, destino2)]
     if optimizar_orden:
         candidatos.append(

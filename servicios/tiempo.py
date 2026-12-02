@@ -1,5 +1,3 @@
-"""Cálculo del tiempo de recorrido (regla de tres, 70 pasos por minuto)."""
-
 VELOCIDAD_PASOS_POR_MINUTO = 70
 
 

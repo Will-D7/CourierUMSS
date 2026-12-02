@@ -1,4 +1,3 @@
-"""Grafo ponderado no dirigido del campus (modelo del entorno del mensajero)."""
 from collections import defaultdict
 
 from entorno import campus

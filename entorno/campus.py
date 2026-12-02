@@ -1,22 +1,4 @@
-"""
-Datos reales del campus central de la UMSS (Figura 15 del informe).
 
-* Nodos azules  -> los 5 decanatos: T, H, D, E, A.
-* Nodos amarillos -> esquinas / intersecciones: N1 ... N46 (el informe no usa N3).
-* Peso de cada arista = cantidad de PASOS medidos por el grupo.
-
-Para corregir un peso basta con editar la lista ARISTAS de este archivo.
-
-ATENCIÓN - aristas sin peso visible en la Figura 14/15
-------------------------------------------------------
-En la figura, tres aristas no tienen escrito su número de pasos. Se les puso
-un valor ESTIMADO (proporcional a su longitud dibujada). Están listadas en
-ARISTAS_ESTIMADAS y la interfaz las dibuja con línea punteada naranja.
-Hay que medirlas en el campus y reemplazar el valor.
-"""
-
-# Posiciones (x, y) para dibujar el mapa. Son las de la Figura 15; solo el
-# racimo de Arquitectura se separó un poco para que se pueda leer.
 POSICIONES = {
     # Decanatos
     "T": (1175, 322), "H": (350, 102), "D": (179, 150),

@@ -1,13 +1,4 @@
-"""
-Agente MENSAJERO: AGENTE BASADO EN OBJETIVOS (informe, sección 3.1).
 
-Ciclo del agente
-    1. percibir   -> ubicación y estado de sus operaciones
-    2. objetivo   -> completar las dos operaciones y volver al origen
-    3. modelo     -> grafo ponderado del campus
-    4. planificar -> búsqueda UCS + plan de acciones
-    5. actuar     -> desplazarse, entregar y recoger con las secretarias
-"""
 from busqueda.ucs import mejor_ruta
 from entorno.facultades import nombre_corto
 from planificacion.planificador import EstadoMundo, Mision, Planificador
@@ -25,7 +16,7 @@ class AgenteMensajero:
         self.resultado = None               # ResultadoBusqueda
         self.plan = []
 
-    # ---- 1-4: formular objetivo y planificar
+   
     def planificar_mision(self, origen, tareas, optimizar_orden=False):
         """
         tareas: [(facultad1, op1), (facultad2, op2)] en el orden pedido.
@@ -36,7 +27,6 @@ class AgenteMensajero:
         if resultado is None:
             return None
         ops = {f1: op1, f2: op2}
-        # Si el agente cambió el orden, la misión efectiva lo refleja.
         tareas_efectivas = [(resultado.destino1, ops[resultado.destino1]),
                             (resultado.destino2, ops[resultado.destino2])]
         self.mision = Mision(origen, tareas_efectivas)
@@ -51,7 +41,6 @@ class AgenteMensajero:
         for s in self.secretarias.values():
             s.percibir(None)
 
-    # ---- 5: actuar (un paso del plan por llamada)
     def ejecutar_accion(self, accion):
         """
         Aplica una acción del plan. Devuelve lista de eventos

@@ -1,11 +1,9 @@
-"""Lienzo interactivo del campus: grafo, ruta, mensajero y secretarias."""
 import math
 import tkinter as tk
 
 from entorno.facultades import FACULTADES, es_facultad, nombre_corto
 from interfaz.estilos import C
 
-# Desplazamiento (dx, dy) de la etiqueta de cada facultad respecto a su nodo
 _ETIQUETA = {"T": (0, 26, "center"), "H": (0, -36, "center"),
              "D": (-22, -7, "e"), "E": (-48, 26, "center"),
              "A": (46, 26, "center")}
@@ -284,7 +282,6 @@ class MapaCampus(tk.Canvas):
                                  font=(self.fuente, 8, "bold"),
                                  fill=etiqueta[1])
 
-    # -- mensajero, burbujas, leyenda ------------------------------------
     def _posicion_token(self):
         if self.progreso is None or len(self.ruta) < 2:
             return self.p(self.ruta[0]) if self.ruta else None

@@ -1,18 +1,4 @@
-"""
-Alternativas válidas para comparar el recorrido de menor y mayor costo
-(informe, sección 7.4).
 
-Una misión válida visita una SECUENCIA de facultades distintas
-    origen -> [intermedias] -> destino1 -> [intermedias] -> destino2
-           -> [intermedias] -> origen
-(con al menos una intermedia antes del 1er destino). Para cada secuencia
-posible, el mejor recorrido es la suma de los caminos más cortos entre
-facultades consecutivas, sin atravesar ninguna otra facultad (R4); los nodos
-amarillos sí pueden repetirse (RF5).
-
-El conjunto es finito y pequeño (decenas de secuencias). Su mínimo coincide con
-el resultado de la UCS; su máximo es el "recorrido de mayor costo".
-"""
 import heapq
 from itertools import permutations
 

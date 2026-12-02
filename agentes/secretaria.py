@@ -1,20 +1,8 @@
-"""
-Agente SECRETARIA del decano: AGENTE REACTIVO SIMPLE.
 
-Decide únicamente con la percepción actual mediante reglas condición-acción;
-no guarda historia ni planifica (informe, sección 3.2).
-
-    Percepción            Acción
-    ------------------    ------------------------------------------
-    sin solicitud      -> esperar
-    solicitud entregar -> recibir sobre   + confirmar operación
-    solicitud recoger  -> entregar sobre  + confirmar operación
-"""
 from entorno.facultades import nombre_corto
 
 
 class AgenteSecretaria:
-    # Tabla de reglas condición -> acción (se evalúan en orden)
     REGLAS = [
         (lambda p: p is None,       "esperar"),
         (lambda p: p == "entregar", "recibir"),
@@ -31,7 +19,6 @@ class AgenteSecretaria:
     def nombre(self):
         return f"Secretaria {nombre_corto(self.facultad)}"
 
-    # ciclo percepción -> decisión -> acción
     def percibir(self, solicitud):
         self.percepcion = solicitud
 

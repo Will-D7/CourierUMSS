@@ -1,4 +1,4 @@
-"""Facultades (decanatos) del campus central y utilidades de nombres."""
+
 
 FACULTADES = {
     "T": "Ciencias y Tecnología",

@@ -1,4 +1,4 @@
-"""Ventana principal: selección de la misión, resultados y animación."""
+
 import tkinter as tk
 from tkinter import ttk
 
@@ -113,13 +113,10 @@ class AplicacionCourier(tk.Tk):
         tk.Label(cab, text="Courier UMSS", bg=C["cabecera"], fg="white",
                  font=(self.fuente, 17, "bold")).pack(side="left",
                                                       padx=(18, 10), pady=10)
-        tk.Label(cab, text="Mensajería de sobres y paquetes · campus central",
+        tk.Label(cab, text="Mensajería de sobres y paquetes",
                  bg=C["cabecera"], fg=C["cabecera_sub"],
                  font=(self.fuente, 10)).pack(side="left")
-        tk.Label(cab, text="Mensajero: basado en objetivos   ·   "
-                           "Secretarias: reactivo simple   ·   Búsqueda: UCS",
-                 bg=C["cabecera"], fg=C["cabecera_sub"],
-                 font=(self.fuente, 9)).pack(side="right", padx=18)
+
 
     def _construir_cuerpo(self):
         cuerpo = ttk.Frame(self, style="Fondo.TFrame")
@@ -266,7 +263,7 @@ class AplicacionCourier(tk.Tk):
     def _panel_mapa(self, p):
         barra = ttk.Frame(p, style="Panel.TFrame", padding=(10, 8))
         barra.pack(fill="x")
-        ttk.Label(barra, text="Mapa del campus (grafo ponderado)",
+        ttk.Label(barra, text="Mapa del campus (grafo)",
                   style="Titulo.TLabel").pack(side="left")
         for texto, cmd in (("Ajustar", lambda: self.mapa.ajustar_vista()),
                            ("−", lambda: self.mapa.alejar()),

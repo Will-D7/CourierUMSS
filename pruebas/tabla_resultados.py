@@ -1,9 +1,3 @@
-"""
-Genera resultados_pruebas.csv con los 60 casos (origen, 1er y 2º destino):
-costo, tiempo, nodos recorridos, ruta, y costo del peor orden de facultades válido. Sirve para las secciones 7.3 y 7.4 del informe.
-
-    python pruebas/tabla_resultados.py
-"""
 import csv
 import os
 import sys

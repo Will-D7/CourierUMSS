@@ -1,4 +1,3 @@
-"""Colores y fuentes de la interfaz."""
 import tkinter.font as tkfont
 
 # Paleta (los nodos conservan los colores del informe: azul / amarillo)

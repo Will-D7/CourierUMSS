@@ -1,24 +1,9 @@
-"""
-Planificación secuencial de la misión (informe, capítulo 5).
-
-La búsqueda (UCS) entrega la RUTA; el planificador la convierte en un PLAN de
-acciones con precondición y efecto, intercalando las operaciones de entrega y
-recogida con las secretarias de los decanatos.
-
-Acciones del mensajero : inicio, desplazar, pasar, entregar, solicitar,
-                         recoger, finalizar
-Acciones de la secretaria: recibir, entregar_sobre, confirmar
-"""
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set
 
 from entorno.facultades import es_facultad, nombre_corto
 from servicios.tiempo import calcular_tiempo
 
-
-# --------------------------------------------------------------------------
-# Modelo del problema
-# --------------------------------------------------------------------------
 @dataclass
 class Mision:
     """origen + dos tareas (facultad, operación) en el orden de atención."""
@@ -162,7 +147,6 @@ class Planificador:
               efecto="Objetivo cumplido")
         return plan
 
-    # ----- ejecución simbólica (usada por el agente y por las pruebas)
     def precondicion_cumplida(self, accion: Accion, estado: EstadoMundo,
                               mision: Mision) -> bool:
         t = accion.tipo
@@ -227,7 +211,6 @@ class Planificador:
             self.aplicar(accion, estado)
         return estado
 
-    # ----- vista resumida (como el plan de 12 pasos del informe, 5.3)
     def resumir(self, plan: List[Accion]) -> list:
         """Agrupa los desplazamientos consecutivos en una sola fila."""
         filas, mov = [], []

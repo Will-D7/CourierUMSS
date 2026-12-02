@@ -1,4 +1,4 @@
-"""Verificación, una por una, de las restricciones R1-R7 sobre una ruta."""
+
 from entorno.facultades import es_facultad, nombre_corto
 from servicios.tiempo import calcular_tiempo, formatear_tiempo
 
@@ -19,7 +19,7 @@ def verificar_restricciones(grafo, ruta, origen, destino1, destino2,
         resultados.append({"id": id_, "texto": texto,
                            "cumple": bool(cumple), "detalle": detalle})
 
-    # Camino físico válido
+    #camino físico válido
     conectada = all(grafo.peso(a, b) is not None for a, b in zip(ruta, ruta[1:]))
     costo = grafo.costo_ruta(ruta) if conectada else None
     agregar("Camino", "La ruta usa solo caminos peatonales existentes",

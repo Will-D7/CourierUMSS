@@ -1,7 +1,7 @@
 """
 Courier UMSS - Mensajería de sobres y paquetes en el campus central de la UMSS.
 
-    python main.py          -> interfaz gráfica (Tkinter)
+    python main.py          -> interfaz gráfica
     python main.py --cli    -> versión por consola
 """
 import sys
